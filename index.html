@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Покупка билетов</title>
+</head>
+<body>
+  <h1>Покупка билетов</h1>
+
+  <label for="name">Имя зрителя:</label>
+  <input type="text" id="name"><br>
+
+  <label for="type">Тип билета:</label>
+  <select id="type">
+    <option value="standard">Стандарт</option>
+    <option value="vip">VIP</option>
+  </select><br>
+
+  <label for="qty">Количество билетов:</label>
+  <input type="number" id="qty" value="1"><br>
+
+  <button type="button" id="buy">Купить билеты</button>
+
+  <div id="receipt" style="display:none"></div>
+
+  <script>
+    const PRICES = { standard: 1500, vip: 3000 };
+
+    document.getElementById("buy").addEventListener("click", () => {
+      const name = document.getElementById("name").value.trim();
+      const type = document.getElementById("type").value;
+      const qty = parseInt(document.getElementById("qty").value, 10);
+      const receipt = document.getElementById("receipt");
+      receipt.style.display = "block";
+
+      if (!name) {
+        receipt.textContent = "Ошибка: введите имя зрителя.";
+        return;
+      }
+      if (isNaN(qty) || qty <= 0) {
+        receipt.textContent = "Ошибка: количество билетов должно быть больше нуля.";
+        return;
+      }
+      receipt.textContent =
+        "Билеты оформлены на: " + name + ". К оплате: " + PRICES[type] * qty + " тг.";
+    });
+  </script>
+</body>
+</html>
